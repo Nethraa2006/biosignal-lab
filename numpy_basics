@@ -1,0 +1,8 @@
+# BioSignal Lab
+# Learning NumPy
+import numpy as np
+heart_rates =np.array([72,75,78,80,76])
+print("heart rate readings:",heart_rates)
+print("average heart rate:",np.mean(heart_rates))
+print("maximum heart rate:",np.max(heart_rates))
+print("minimum heart rate:",np.min(heart_rates))

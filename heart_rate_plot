@@ -1,0 +1,12 @@
+# BioSignal Lab
+# First Graph using Matplotlib
+import numpy as np
+import matplotlib.pyplot as plt
+heart_rates = np.array([65, 70, 85, 95, 82])
+time =np.array([1,2,3,4,5])
+plt.plot(time,heart_rates,marker='o')
+plt.xlabel("Time(mins)")
+plt.ylabel("heart rate(BPM)")
+plt.title("heart rate Monitoring")
+plt.grid(True)
+plt.show()
