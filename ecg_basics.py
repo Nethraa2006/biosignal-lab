@@ -1,5 +1,6 @@
 # BioSignal Lab
 # Introduction to ECG Signals
+from scipy.signal import butter, sosfiltfilt
 from scipy.signal import find_peaks
 import numpy as np
 import matplotlib.pyplot as plt
@@ -34,14 +35,38 @@ print("RR Intervals:", rr_intervals)
 print("Average RR Interval:", average_rr, "seconds")
 print("Heart Rate:", heart_rate, "BPM")
 
+# Add noise to ECG
+noise = 0.15 * np.random.randn(len(ecg))
+noisy_ecg = ecg + noise
+
+# Design Butterworth bandpass filter
+sos = butter(
+    4,
+    [0.5, 40],
+    btype="bandpass",
+    fs=fs,
+    output="sos"
+)
+
+# Apply filter
+butterworth_ecg = sosfiltfilt(sos, noisy_ecg)
+
+# Apply moving average filter
+filtered_ecg = np.convolve(
+    noisy_ecg,
+    np.ones(15)/15,
+    mode="same"
+)
+
 # Plot ECG
-plt.figure(figsize=(12, 4))
-plt.plot(time, ecg)
-plt.plot(time[peaks], ecg[peaks], "ro", label="Detected R peaks")
-plt.legend()
+plt.figure(figsize=(12, 5))
+plt.plot(time, ecg, label="Original ECG")
+plt.plot(time, noisy_ecg, label="Noisy ECG", alpha=0.4)
+plt.plot(time, butterworth_ecg, label="Butterworth Filtered ECG")
+
 plt.xlabel("Time (seconds)")
-plt.ylabel("Amplitude (arbitrary units)")
-plt.title("Simulated ECG Signal")
+plt.ylabel("Amplitude")
+plt.title("Butterworth ECG Filtering")
+plt.legend()
 plt.grid(True)
 plt.show()
-
