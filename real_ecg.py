@@ -3,7 +3,7 @@ import wfdb
 import numpy as np
 import matplotlib.pyplot as plt
 
-# Load ECG record 100
+# Load ECG record 101
 record = wfdb.read_record(
     "physionet://mitdb/latest/101",
     layout="uniform",
